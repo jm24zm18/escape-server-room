@@ -1,0 +1,25 @@
+# Progress Log
+Run: d65141dc-2daa-4055-a812-a93e5a0ede14
+Task: Build a terminal text adventure game called 'Escape the Server Room'
+Started: 2026-02-11T08:57:00-05:00
+
+## Codebase Patterns
+- Node.js TypeScript CLI project with strict mode, ES2020 target, NodeNext module resolution
+- Tests use `node:test` framework, run with `node --test dist/**/*.test.js`
+- Entry point: `src/index.ts` → `dist/index.js` with shebang
+- Build: `npm run build` (tsc), Start: `npm start` (node dist/index.js)
+- No external runtime dependencies (uses built-in readline for CLI)
+- `npx escape-server-room` works via package.json bin field
+
+---
+## 2026-02-11T08:59:00-05:00 - US-001: Project setup with TypeScript and npm configuration
+- Initialized package.json with name `escape-server-room`, version 1.0.0
+- Configured TypeScript with strict mode, ES2020 target, NodeNext module resolution
+- Created src/ directory structure: index.ts, game/, types/, commands/, data/
+- Added .gitignore for node_modules, dist, *.log
+- Configured bin field for `npx escape-server-room` command
+- Wrote tests verifying package.json, tsconfig.json, source structure, and build output
+- Removed incorrectly tracked node_modules and dist from git
+- **Files changed:** package.json, tsconfig.json, src/index.ts, src/index.test.ts, .gitignore
+- **Learnings:** Project uses NodeNext module resolution which requires NodeNext moduleResolution in tsconfig
+---
