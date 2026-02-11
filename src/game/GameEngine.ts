@@ -156,7 +156,7 @@ export class GameEngine {
     const parseResult = parseInput(input);
 
     // Route to command handler
-    const result = routeCommand(parseResult);
+    const result = routeCommand(parseResult, this.stateManager);
 
     // Display the result message
     console.log(result.message);

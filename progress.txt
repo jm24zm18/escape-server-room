@@ -68,6 +68,20 @@ Started: 2026-02-11T08:57:00-05:00
 - **Files changed:** src/types/index.ts, src/data/puzzles.ts, src/game/GameStateManager.ts, src/types/index.test.ts, src/data/puzzles.test.ts, src/game/GameStateManager.test.ts
 - **Learnings:** Puzzle dependencies use dependsOn array for multi-step puzzle chains; GameStateManager returns copies of arrays (inventory, solvedPuzzles) to prevent external mutation
 ---
+## 2026-02-11T10:18:00-05:00 - US-006: Main game loop with readline interface
+- Created src/game/GameEngine.ts class with start() and stop() methods
+- Uses Node readline module with process.stdin/stdout for input
+- Main loop: display room, read input, parse command, execute, repeat
+- Handles quit command to exit gracefully
+- Displays ">" prompt before each input
+- Updated src/index.ts to import GameEngine and start the game
+- Added welcome message on game start
+- Handles SIGINT (Ctrl+C) gracefully
+- Displays current room with ASCII art, description, items, and exits
+- Wrote 11 tests for GameEngine functionality
+- **Files changed:** src/game/GameEngine.ts, src/game/GameEngine.test.ts, src/index.ts
+- **Learnings:** GameEngine uses readline.question() for async input loop; signal handlers must be set up before starting the loop; GameEngine integrates with existing GameStateManager, parser, and commandRouter modules
+---
 ## 2026-02-11T10:05:00-05:00 - US-005: Input parser and command router
 - Created src/game/parser.ts with parseInput function
 - Normalizes input to lowercase, trims whitespace, handles empty input

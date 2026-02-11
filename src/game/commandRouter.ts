@@ -5,11 +5,14 @@
 
 import { CommandPayload } from '../types/index.js';
 import { ParseResult } from './parser.js';
+import { GameStateManager } from './GameStateManager.js';
+import { look } from '../commands/look.js';
+import { go as goCommand } from '../commands/go.js';
 
 /**
  * Handler function type for processing commands
  */
-export type CommandHandler = (payload: CommandPayload) => string;
+export type CommandHandler = (payload: CommandPayload, state: GameStateManager) => string;
 
 /**
  * Result from command router
@@ -26,23 +29,23 @@ export const commandRouter: Record<string, CommandHandler> = {
   /**
    * Look command - describe current location
    */
-  look: (payload: CommandPayload): string => {
+  look: (payload: CommandPayload, state: GameStateManager): string => {
     if (payload.type !== 'look') return 'Invalid look command.';
-    return '[Look handler not yet implemented]';
+    return look(state);
   },
 
   /**
    * Go command - move to another room
    */
-  go: (payload: CommandPayload): string => {
+  go: (payload: CommandPayload, state: GameStateManager): string => {
     if (payload.type !== 'go') return 'Invalid go command.';
-    return `[Go handler not yet implemented: ${payload.direction}]`;
+    return goCommand(state, payload.direction);
   },
 
   /**
    * Take command - pick up an item
    */
-  take: (payload: CommandPayload): string => {
+  take: (payload: CommandPayload, _state: GameStateManager): string => {
     if (payload.type !== 'take') return 'Invalid take command.';
     return `[Take handler not yet implemented: ${payload.itemId}]`;
   },
@@ -50,7 +53,7 @@ export const commandRouter: Record<string, CommandHandler> = {
   /**
    * Drop command - drop an item from inventory
    */
-  drop: (payload: CommandPayload): string => {
+  drop: (payload: CommandPayload, _state: GameStateManager): string => {
     if (payload.type !== 'drop') return 'Invalid drop command.';
     return `[Drop handler not yet implemented: ${payload.itemId}]`;
   },
@@ -58,7 +61,7 @@ export const commandRouter: Record<string, CommandHandler> = {
   /**
    * Use command - use an item
    */
-  use: (payload: CommandPayload): string => {
+  use: (payload: CommandPayload, _state: GameStateManager): string => {
     if (payload.type !== 'use') return 'Invalid use command.';
     const target = payload.targetId ? ` on ${payload.targetId}` : '';
     return `[Use handler not yet implemented: ${payload.itemId}${target}]`;
@@ -67,7 +70,7 @@ export const commandRouter: Record<string, CommandHandler> = {
   /**
    * Inventory command - show player's items
    */
-  inventory: (payload: CommandPayload): string => {
+  inventory: (payload: CommandPayload, _state: GameStateManager): string => {
     if (payload.type !== 'inventory') return 'Invalid inventory command.';
     return '[Inventory handler not yet implemented]';
   },
@@ -75,7 +78,7 @@ export const commandRouter: Record<string, CommandHandler> = {
   /**
    * Help command - show available actions
    */
-  help: (payload: CommandPayload): string => {
+  help: (payload: CommandPayload, _state: GameStateManager): string => {
     if (payload.type !== 'help') return 'Invalid help command.';
     return `=== ESCAPE THE SERVER ROOM ===
 
@@ -101,7 +104,7 @@ Goal: Escape the server room!`;
   /**
    * Quit command - exit the game
    */
-  quit: (payload: CommandPayload): string => {
+  quit: (payload: CommandPayload, _state: GameStateManager): string => {
     if (payload.type !== 'quit') return 'Invalid quit command.';
     return 'Thanks for playing! Goodbye.';
   },
@@ -109,7 +112,7 @@ Goal: Escape the server room!`;
   /**
    * Examine command - look closely at an object
    */
-  examine: (payload: CommandPayload): string => {
+  examine: (payload: CommandPayload, _state: GameStateManager): string => {
     if (payload.type !== 'examine') return 'Invalid examine command.';
     return `[Examine handler not yet implemented: ${payload.targetId}]`;
   },
@@ -119,9 +122,10 @@ Goal: Escape the server room!`;
  * Route a parsed command to its handler
  * 
  * @param parseResult - Result from the parser
+ * @param state - The game state manager
  * @returns RouterResult with handled status and message
  */
-export function routeCommand(parseResult: ParseResult): RouterResult {
+export function routeCommand(parseResult: ParseResult, state: GameStateManager): RouterResult {
   // If parsing failed, return the error
   if (!parseResult.success) {
     return {
@@ -149,7 +153,7 @@ export function routeCommand(parseResult: ParseResult): RouterResult {
   }
 
   // Execute the handler
-  const message = handler(command);
+  const message = handler(command, state);
   
   return {
     handled: true,

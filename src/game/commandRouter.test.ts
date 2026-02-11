@@ -2,7 +2,7 @@
  * Tests for commandRouter module
  */
 
-import { describe, it } from 'node:test';
+import { describe, it, beforeEach } from 'node:test';
 import assert from 'node:assert';
 import { 
   commandRouter, 
@@ -11,8 +11,14 @@ import {
   isCommandSupported 
 } from './commandRouter.js';
 import { ParseResult } from './parser.js';
+import { GameStateManager } from './GameStateManager.js';
 
 describe('CommandRouter', () => {
+  let state: GameStateManager;
+
+  beforeEach(() => {
+    state = new GameStateManager();
+  });
   describe('commandRouter object', () => {
     it('exports commandRouter object', () => {
       assert.ok(commandRouter);
@@ -76,7 +82,7 @@ describe('CommandRouter', () => {
         success: true,
         command: { type: 'look' },
       };
-      const result = routeCommand(parseResult);
+      const result = routeCommand(parseResult, state);
       assert.strictEqual(result.handled, true);
       assert.ok(result.message);
     });
@@ -86,7 +92,7 @@ describe('CommandRouter', () => {
         success: true,
         command: { type: 'go', direction: 'north' },
       };
-      const result = routeCommand(parseResult);
+      const result = routeCommand(parseResult, state);
       assert.strictEqual(result.handled, true);
       assert.ok(result.message);
     });
@@ -96,7 +102,7 @@ describe('CommandRouter', () => {
         success: true,
         command: { type: 'take', itemId: 'keycard' },
       };
-      const result = routeCommand(parseResult);
+      const result = routeCommand(parseResult, state);
       assert.strictEqual(result.handled, true);
       assert.ok(result.message);
     });
@@ -106,7 +112,7 @@ describe('CommandRouter', () => {
         success: true,
         command: { type: 'drop', itemId: 'keycard' },
       };
-      const result = routeCommand(parseResult);
+      const result = routeCommand(parseResult, state);
       assert.strictEqual(result.handled, true);
       assert.ok(result.message);
     });
@@ -116,7 +122,7 @@ describe('CommandRouter', () => {
         success: true,
         command: { type: 'use', itemId: 'keycard' },
       };
-      const result = routeCommand(parseResult);
+      const result = routeCommand(parseResult, state);
       assert.strictEqual(result.handled, true);
       assert.ok(result.message);
     });
@@ -126,7 +132,7 @@ describe('CommandRouter', () => {
         success: true,
         command: { type: 'use', itemId: 'screwdriver', targetId: 'panel' },
       };
-      const result = routeCommand(parseResult);
+      const result = routeCommand(parseResult, state);
       assert.strictEqual(result.handled, true);
       assert.ok(result.message.includes('panel'));
     });
@@ -136,7 +142,7 @@ describe('CommandRouter', () => {
         success: true,
         command: { type: 'inventory' },
       };
-      const result = routeCommand(parseResult);
+      const result = routeCommand(parseResult, state);
       assert.strictEqual(result.handled, true);
       assert.ok(result.message);
     });
@@ -146,7 +152,7 @@ describe('CommandRouter', () => {
         success: true,
         command: { type: 'help' },
       };
-      const result = routeCommand(parseResult);
+      const result = routeCommand(parseResult, state);
       assert.strictEqual(result.handled, true);
       assert.ok(result.message.includes('AVAILABLE COMMANDS'));
       assert.ok(result.message.includes('look'));
@@ -159,7 +165,7 @@ describe('CommandRouter', () => {
         success: true,
         command: { type: 'quit' },
       };
-      const result = routeCommand(parseResult);
+      const result = routeCommand(parseResult, state);
       assert.strictEqual(result.handled, true);
       assert.ok(result.message.includes('Goodbye'));
     });
@@ -169,7 +175,7 @@ describe('CommandRouter', () => {
         success: true,
         command: { type: 'examine', targetId: 'panel' },
       };
-      const result = routeCommand(parseResult);
+      const result = routeCommand(parseResult, state);
       assert.strictEqual(result.handled, true);
       assert.ok(result.message);
     });
@@ -179,7 +185,7 @@ describe('CommandRouter', () => {
         success: false,
         error: 'Unknown command: dance',
       };
-      const result = routeCommand(parseResult);
+      const result = routeCommand(parseResult, state);
       assert.strictEqual(result.handled, false);
       assert.strictEqual(result.message, 'Unknown command: dance');
     });
@@ -188,7 +194,7 @@ describe('CommandRouter', () => {
       const parseResult = {
         success: true,
       } as ParseResult;
-      const result = routeCommand(parseResult);
+      const result = routeCommand(parseResult, state);
       assert.strictEqual(result.handled, false);
       assert.ok(result.message.includes('No command'));
     });
