@@ -13,7 +13,20 @@ Started: 2026-02-11T08:57:00-05:00
 - Item IDs use kebab-case (e.g., "wire-cutters", "alarm-panel")
 - Commands are in `src/commands/` directory, each exports a function that takes GameStateManager
 - Command handlers are wired through `commandRouter.ts` which passes state to each handler
+- Room features use kebab-case IDs (e.g., "server-rack", "cable-mess") and are stored in room.features
 
+---
+## 2026-02-11T10:49:00-05:00 - US-008: Examine command for detailed object descriptions
+- Created src/commands/examine.ts with examine(state, target) function
+- Examine checks: inventory first, then room items, then room features
+- Added RoomFeature interface and features property to Room interface
+- Added examineable features to rooms: server-rack, cable-mess, door-panel (server room), vending-machine, coffee-machine (break room), monitors, alarm-panel (security office)
+- Features include clues: server-rack reveals alarm code 7734, cable-mess mentions ALARM SYS cable
+- Updated commandRouter.ts to call examineCommand function
+- Wrote 37 comprehensive tests covering inventory items, room items, room features, invalid targets
+- All 249 tests pass
+- **Files changed:** src/commands/examine.ts, src/commands/examine.test.ts, src/types/index.ts, src/data/rooms.ts, src/game/commandRouter.ts
+- **Learnings:** Room features are separate from items - features are room-specific examineable objects that can't be taken; both features and items get formatted with === Name === header for consistency
 ---
 ## 2026-02-11T10:27:00-05:00 - US-007: Room navigation and look command
 - Created src/commands/look.ts with look(state) function

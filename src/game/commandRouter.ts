@@ -9,6 +9,9 @@ import { GameStateManager } from './GameStateManager.js';
 import { look } from '../commands/look.js';
 import { go as goCommand } from '../commands/go.js';
 import { examine as examineCommand } from '../commands/examine.js';
+import { take as takeCommand } from '../commands/take.js';
+import { drop as dropCommand } from '../commands/drop.js';
+import { inventory as inventoryCommand } from '../commands/inventory.js';
 
 /**
  * Handler function type for processing commands
@@ -46,17 +49,17 @@ export const commandRouter: Record<string, CommandHandler> = {
   /**
    * Take command - pick up an item
    */
-  take: (payload: CommandPayload, _state: GameStateManager): string => {
+  take: (payload: CommandPayload, state: GameStateManager): string => {
     if (payload.type !== 'take') return 'Invalid take command.';
-    return `[Take handler not yet implemented: ${payload.itemId}]`;
+    return takeCommand(state, payload.itemId);
   },
 
   /**
    * Drop command - drop an item from inventory
    */
-  drop: (payload: CommandPayload, _state: GameStateManager): string => {
+  drop: (payload: CommandPayload, state: GameStateManager): string => {
     if (payload.type !== 'drop') return 'Invalid drop command.';
-    return `[Drop handler not yet implemented: ${payload.itemId}]`;
+    return dropCommand(state, payload.itemId);
   },
 
   /**
@@ -71,9 +74,9 @@ export const commandRouter: Record<string, CommandHandler> = {
   /**
    * Inventory command - show player's items
    */
-  inventory: (payload: CommandPayload, _state: GameStateManager): string => {
+  inventory: (payload: CommandPayload, state: GameStateManager): string => {
     if (payload.type !== 'inventory') return 'Invalid inventory command.';
-    return '[Inventory handler not yet implemented]';
+    return inventoryCommand(state);
   },
 
   /**
