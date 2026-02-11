@@ -58,7 +58,8 @@ export const rooms: Record<string, Room> = {
       ['north', 'hallway']
     ]),
     items: ['screwdriver', 'panel'],
-    asciiArt: serverRoomArt
+    asciiArt: serverRoomArt,
+    lockedExits: ['north']
   },
 
   hallway: {

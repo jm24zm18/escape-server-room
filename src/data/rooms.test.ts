@@ -56,6 +56,14 @@ describe('Rooms Data', () => {
       'Server Room should have north exit to hallway');
   });
 
+  it('should have Server Room with locked north exit initially', () => {
+    const serverRoom = rooms.serverRoom;
+    assert.ok(serverRoom, 'Server Room should exist');
+    assert.ok(serverRoom.lockedExits, 'Server Room should have lockedExits defined');
+    assert.ok(serverRoom.lockedExits?.includes('north'), 
+      'Server Room north exit should be locked initially');
+  });
+
   it('should have Hallway connecting to all main rooms', () => {
     const hallway = rooms.hallway;
     assert.ok(hallway, 'Hallway should exist');

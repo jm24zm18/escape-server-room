@@ -35,3 +35,15 @@ Started: 2026-02-11T08:57:00-05:00
 - **Files changed:** src/types/index.ts, src/types/index.test.ts
 - **Learnings:** Using Map for exits allows O(1) lookup by Direction key; CommandPayload uses discriminated union pattern for type-safe command handling
 ---
+## 2026-02-11T09:22:00-05:00 - US-003: Game data - rooms and items definitions
+- Created src/data/rooms.ts with 5 rooms: Server Room, Hallway, Break Room, Security Office, Exit
+- Created src/data/items.ts with 12 items (6 takeable, 6 fixed/environment objects)
+- Rooms have bidirectional connections via Direction Map exits
+- Items include puzzle-related useWith/usedMessage for screwdriver, keycard, wire cutters
+- Added ASCII art for Server Room, Hallway, and Exit locations
+- Wrote 22 comprehensive tests for rooms and items data validation
+- Helper functions: getRoom, roomExists, getAllRoomIds, getStartingRoom, getExitDestination
+- Helper functions: getItem, itemExists, getAllItemIds
+- **Files changed:** src/data/rooms.ts, src/data/items.ts, src/data/rooms.test.ts, src/data/items.test.ts
+- **Learnings:** Data modules export Record<string, T> for easy key-based lookup; items include fixed objects (alarmPanel, vendingMachine) for examine interactions; puzzle items define useWith target ID for game engine to match interactions
+---

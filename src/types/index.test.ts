@@ -44,6 +44,32 @@ describe('Core Game Types', () => {
       };
       assert.strictEqual(room.asciiArt, undefined);
     });
+
+    it('should allow Room with lockedExits property', () => {
+      const room: Room = {
+        id: 'locked-room',
+        name: 'Locked Room',
+        description: 'A room with locked doors.',
+        exits: new Map([['north', 'hallway'], ['east', 'exit']]),
+        items: [],
+        lockedExits: ['north', 'east'],
+      };
+      assert.ok(room.lockedExits);
+      assert.strictEqual(room.lockedExits?.length, 2);
+      assert.ok(room.lockedExits?.includes('north'));
+      assert.ok(room.lockedExits?.includes('east'));
+    });
+
+    it('should allow Room without optional lockedExits', () => {
+      const room: Room = {
+        id: 'open-room',
+        name: 'Open Room',
+        description: 'A room with no locked doors.',
+        exits: new Map(),
+        items: [],
+      };
+      assert.strictEqual(room.lockedExits, undefined);
+    });
   });
 
   describe('Item interface', () => {

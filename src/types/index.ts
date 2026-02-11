@@ -17,6 +17,7 @@ export interface Room {
   exits: Map<Direction, string>;
   items: string[];
   asciiArt?: string;
+  lockedExits?: Direction[];
 }
 
 /**
