@@ -102,21 +102,40 @@ describe('Core Game Types', () => {
     it('should create a valid Puzzle object', () => {
       const puzzle: Puzzle = {
         id: 'unlock-door',
+        name: 'Unlock Door',
+        description: 'Use keycard to unlock the door',
         solved: false,
-        requiredItem: 'keycard',
+        requiredItems: ['keycard'],
         solveMessage: 'The door clicks open!',
       };
       assert.strictEqual(puzzle.id, 'unlock-door');
       assert.strictEqual(puzzle.solved, false);
+      assert.strictEqual(puzzle.requiredItems.length, 1);
     });
 
-    it('should allow Puzzle without optional requiredItem', () => {
+    it('should allow Puzzle without optional dependsOn', () => {
       const puzzle: Puzzle = {
         id: 'simple-switch',
+        name: 'Flip Switch',
+        description: 'Flip the switch',
         solved: false,
+        requiredItems: [],
         solveMessage: 'You flip the switch.',
       };
-      assert.strictEqual(puzzle.requiredItem, undefined);
+      assert.strictEqual(puzzle.dependsOn, undefined);
+    });
+
+    it('should allow Puzzle with dependencies', () => {
+      const puzzle: Puzzle = {
+        id: 'escape',
+        name: 'Escape',
+        description: 'Escape the building',
+        solved: false,
+        requiredItems: ['keycard'],
+        dependsOn: ['disableAlarm'],
+        solveMessage: 'You escape!',
+      };
+      assert.ok(puzzle.dependsOn?.includes('disableAlarm'));
     });
   });
 

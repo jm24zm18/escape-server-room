@@ -47,3 +47,10 @@ Started: 2026-02-11T08:57:00-05:00
 - **Files changed:** src/data/rooms.ts, src/data/items.ts, src/data/rooms.test.ts, src/data/items.test.ts
 - **Learnings:** Data modules export Record<string, T> for easy key-based lookup; items include fixed objects (alarmPanel, vendingMachine) for examine interactions; puzzle items define useWith target ID for game engine to match interactions
 ---
+## 2026-02-11T09:28:00-05:00 - US-003 (retry): Add lockedExits property
+- Added `lockedExits?: Direction[]` property to Room interface in src/types/index.ts
+- Updated server room data to have `lockedExits: ['north']` indicating the door to hallway is locked
+- Added tests verifying lockedExits functionality in both types and rooms test files
+- **Files changed:** src/types/index.ts, src/types/index.test.ts, src/data/rooms.ts, src/data/rooms.test.ts
+- **Learnings:** Optional properties in TypeScript interfaces allow backward-compatible additions; lockedExits array tracks which exits are locked for game engine to check before allowing movement
+---

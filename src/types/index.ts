@@ -37,8 +37,11 @@ export interface Item {
  */
 export interface Puzzle {
   id: string;
+  name: string;
+  description: string;
   solved: boolean;
-  requiredItem?: string;
+  requiredItems: string[];
+  dependsOn?: string[];
   solveMessage: string;
 }
 
