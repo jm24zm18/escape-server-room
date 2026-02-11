@@ -1,7 +1,7 @@
 {
   "name": "escape-server-room",
   "version": "1.0.0",
-  "description": "A terminal text adventure game - Escape the Server Room",
+  "description": "A terminal text adventure game - escape from a server room by solving puzzles",
   "main": "dist/index.js",
   "bin": {
     "escape-server-room": "./dist/index.js"
@@ -10,10 +10,15 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "ts-node src/index.ts",
-    "test": "echo \"No tests yet\" && exit 0",
+    "test": "node --test dist/**/*.test.js",
     "typecheck": "tsc --noEmit"
   },
-  "keywords": ["game", "adventure", "cli", "text-adventure"],
+  "keywords": [
+    "game",
+    "adventure",
+    "text-adventure",
+    "cli"
+  ],
   "author": "",
   "license": "MIT",
   "devDependencies": {
