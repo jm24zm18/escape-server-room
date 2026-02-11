@@ -11,7 +11,25 @@ Started: 2026-02-11T08:57:00-05:00
 - No external runtime dependencies (uses built-in readline for CLI)
 - `npx escape-server-room` works via package.json bin field
 - Item IDs use kebab-case (e.g., "wire-cutters", "alarm-panel")
+- Commands are in `src/commands/` directory, each exports a function that takes GameStateManager
+- Command handlers are wired through `commandRouter.ts` which passes state to each handler
 
+---
+## 2026-02-11T10:27:00-05:00 - US-007: Room navigation and look command
+- Created src/commands/look.ts with look(state) function
+- look() displays current room name, description, visible items (with proper names), and exits
+- Shows "You see: item names" or "nothing notable" when room is empty
+- Shows locked exits with "(locked)" suffix and hint message
+- Created src/commands/go.ts with go(state, direction) function
+- go() validates direction exists from current room
+- go() checks if exit is locked and provides contextual hints
+- go() moves player and calls look() to show new room on success
+- Updated commandRouter.ts to pass GameStateManager to handlers
+- Updated GameEngine.ts to pass state to routeCommand
+- Wrote 25 comprehensive tests for look and go commands
+- All 220 tests pass
+- **Files changed:** src/commands/look.ts, src/commands/go.ts, src/commands/look.test.ts, src/commands/go.test.ts, src/game/commandRouter.ts, src/game/commandRouter.test.ts, src/game/GameEngine.ts
+- **Learnings:** Command handlers need GameStateManager access; routeCommand signature updated to accept state; locked exits show contextual hints based on room name
 ---
 ## 2026-02-11T08:59:00-05:00 - US-001: Project setup with TypeScript and npm configuration
 - Initialized package.json with name `escape-server-room`, version 1.0.0
