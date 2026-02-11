@@ -10,6 +10,7 @@ Started: 2026-02-11T08:57:00-05:00
 - Build: `npm run build` (tsc), Start: `npm start` (node dist/index.js)
 - No external runtime dependencies (uses built-in readline for CLI)
 - `npx escape-server-room` works via package.json bin field
+- Item IDs use kebab-case (e.g., "wire-cutters", "alarm-panel")
 
 ---
 ## 2026-02-11T08:59:00-05:00 - US-001: Project setup with TypeScript and npm configuration
@@ -53,4 +54,32 @@ Started: 2026-02-11T08:57:00-05:00
 - Added tests verifying lockedExits functionality in both types and rooms test files
 - **Files changed:** src/types/index.ts, src/types/index.test.ts, src/data/rooms.ts, src/data/rooms.test.ts
 - **Learnings:** Optional properties in TypeScript interfaces allow backward-compatible additions; lockedExits array tracks which exits are locked for game engine to check before allowing movement
+---
+## 2026-02-11T09:57:00-05:00 - US-004: Puzzle data and state management
+- Created src/data/puzzles.ts with 3 puzzles: getKeycard, disableAlarm, escapeBuilding
+- Created src/game/GameStateManager.ts class to manage GameState
+- Updated Puzzle interface to include name, description, requiredItems array, and optional dependsOn
+- Puzzles have dependencies: escapeBuilding requires disableAlarm to be solved first
+- GameStateManager tracks currentRoom, inventory, puzzlesSolved, gameOver, won
+- Methods: getCurrentRoom, moveTo, addItem, removeItem, hasItem, getInventory
+- Methods: solvePuzzle, isPuzzleSolved, getSolvedPuzzles, setGameOver, isGameOver, hasWon
+- Methods: getState, setState, reset for save/load functionality
+- Helper: canSolvePuzzle checks inventory and dependencies
+- **Files changed:** src/types/index.ts, src/data/puzzles.ts, src/game/GameStateManager.ts, src/types/index.test.ts, src/data/puzzles.test.ts, src/game/GameStateManager.test.ts
+- **Learnings:** Puzzle dependencies use dependsOn array for multi-step puzzle chains; GameStateManager returns copies of arrays (inventory, solvedPuzzles) to prevent external mutation
+---
+## 2026-02-11T10:05:00-05:00 - US-005: Input parser and command router
+- Created src/game/parser.ts with parseInput function
+- Normalizes input to lowercase, trims whitespace, handles empty input
+- Supports multi-word commands: "go north", "take keycard", "use screwdriver on panel"
+- Implements command aliases: n/s/e/w/u/d for directions, i/inv for inventory, l for look, h for help, q for quit, x for examine
+- Removes articles (the/a/an) from item names and converts spaces to kebab-case
+- Created src/game/commandRouter.ts mapping 9 commands to handlers
+- Handlers are placeholder stubs returning implementation messages (full logic in future stories)
+- help command returns full help text with all commands and tips
+- quit command returns goodbye message
+- routeCommand function connects parser output to handlers
+- Helper functions: getCommandType, getSupportedCommands, isCommandSupported
+- **Files changed:** src/game/parser.ts, src/game/parser.test.ts, src/game/commandRouter.ts, src/game/commandRouter.test.ts
+- **Learnings:** Parser converts multi-word item names to kebab-case IDs for matching with game data; command handlers are typed functions that return strings (output to player)
 ---

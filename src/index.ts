@@ -7,5 +7,8 @@
  * Can you make it out before the security bot catches you?
  */
 
-console.log('Escape the Server Room - Coming Soon...');
-console.log('A text adventure game where you must escape a server room by solving puzzles.');
+import { GameEngine } from './game/GameEngine.js';
+
+// Create and start the game engine
+const game = new GameEngine();
+game.start();
