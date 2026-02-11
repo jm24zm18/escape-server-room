@@ -23,3 +23,15 @@ Started: 2026-02-11T08:57:00-05:00
 - **Files changed:** package.json, tsconfig.json, src/index.ts, src/index.test.ts, .gitignore
 - **Learnings:** Project uses NodeNext module resolution which requires NodeNext moduleResolution in tsconfig
 ---
+## 2026-02-11T09:17:00-05:00 - US-002: Core game types and interfaces
+- Created TypeScript interfaces in src/types/index.ts
+- Defined Direction type (north, south, east, west, up, down)
+- Created Room interface with id, name, description, exits as Map, items array, optional asciiArt
+- Created Item interface with id, name, description, takeable, optional useWith and usedMessage
+- Created GameState interface tracking currentRoom, inventory, puzzlesSolved, gameOver, won
+- Created Puzzle interface with id, solved, optional requiredItem, solveMessage
+- Created CommandType union and CommandPayload discriminated union for all player commands
+- Wrote 20 comprehensive tests verifying all type exports and valid object creation
+- **Files changed:** src/types/index.ts, src/types/index.test.ts
+- **Learnings:** Using Map for exits allows O(1) lookup by Direction key; CommandPayload uses discriminated union pattern for type-safe command handling
+---
