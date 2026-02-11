@@ -59,7 +59,24 @@ export const rooms: Record<string, Room> = {
     ]),
     items: ['screwdriver', 'panel'],
     asciiArt: serverRoomArt,
-    lockedExits: ['north']
+    lockedExits: ['north'],
+    features: {
+      'server-rack': {
+        id: 'server-rack',
+        name: 'Server Rack',
+        description: `A tall black metal rack filled with server units. The LEDs blink in patterns of green and amber. You can hear the fans whirring inside. One of the units has a sticky note attached: "Don't forget - alarm code is 7734!" The note looks recent.`
+      },
+      'cable-mess': {
+        id: 'cable-mess',
+        name: 'Cable Mess',
+        description: `A tangled mess of ethernet cables, power cords, and fiber optic lines. They snake across the floor and up into the ceiling. Someone clearly didn't follow cable management best practices. You spot a label on one cable: "ALARM SYS - DO NOT CUT".`
+      },
+      'door-panel': {
+        id: 'door-panel',
+        name: 'Door Panel',
+        description: `An electronic door control panel mounted next to the north exit. It has a card reader slot and a small display showing "LOCKED - KEYCARD REQUIRED". The panel looks secure - no way to bypass it without the proper keycard.`
+      }
+    }
   },
 
   hallway: {
@@ -83,7 +100,19 @@ export const rooms: Record<string, Room> = {
       ['west', 'hallway']
     ]),
     items: ['coffeeMug', 'manual', 'vendingMachine', 'coffeeMachine'],
-    asciiArt: undefined
+    asciiArt: undefined,
+    features: {
+      'vending-machine': {
+        id: 'vending-machine',
+        name: 'Vending Machine',
+        description: `A large snack vending machine. The digital display reads "OUT OF ORDER" in red letters. Through the glass, you can see various snacks: chips, candy bars, and energy drinks. A loose panel on the side rattles when you touch it, but it's too well secured to open without tools.`
+      },
+      'coffee-machine': {
+        id: 'coffee-machine',
+        name: 'Coffee Machine',
+        description: `A fancy espresso machine with multiple buttons and settings. It looks like it was top-of-the-line once, but now it's covered in coffee stains and mineral deposits. The water reservoir is empty and there's a cryptic error message: "DESCALE REQUIRED". Someone has taped a note to it: "BROKEN - USE AT OWN RISK".`
+      }
+    }
   },
 
   securityOffice: {
@@ -94,7 +123,19 @@ export const rooms: Record<string, Room> = {
       ['east', 'hallway']
     ]),
     items: ['badge', 'wireCutters', 'alarmPanel', 'keycardReader'],
-    asciiArt: undefined
+    asciiArt: undefined,
+    features: {
+      'monitors': {
+        id: 'monitors',
+        name: 'Security Monitors',
+        description: `A bank of six monitors mounted on the wall, each supposed to show camera feeds from around the building. Currently, all screens display "NO SIGNAL" in blue text. The power lights are on, so the monitors themselves work - the cameras must be offline. A sticky note on the frame reads: "Camera system maintenance scheduled for next week."`
+      },
+      'alarm-panel': {
+        id: 'alarm-panel',
+        name: 'Alarm Panel',
+        description: `A wall-mounted alarm control panel with a keypad and status display. The red "ARMED" light pulses ominously. At the base of the panel, you notice a bundle of exposed wires - someone must have been doing maintenance work. A small label reads: "MASTER ALARM CONTROL - Building evacuation required for after-hours exit". The wires could be cut to permanently disable the system.`
+      }
+    }
   },
 
   exit: {

@@ -8,6 +8,7 @@ import { ParseResult } from './parser.js';
 import { GameStateManager } from './GameStateManager.js';
 import { look } from '../commands/look.js';
 import { go as goCommand } from '../commands/go.js';
+import { examine as examineCommand } from '../commands/examine.js';
 
 /**
  * Handler function type for processing commands
@@ -112,9 +113,9 @@ Goal: Escape the server room!`;
   /**
    * Examine command - look closely at an object
    */
-  examine: (payload: CommandPayload, _state: GameStateManager): string => {
+  examine: (payload: CommandPayload, state: GameStateManager): string => {
     if (payload.type !== 'examine') return 'Invalid examine command.';
-    return `[Examine handler not yet implemented: ${payload.targetId}]`;
+    return examineCommand(state, payload.targetId);
   },
 };
 

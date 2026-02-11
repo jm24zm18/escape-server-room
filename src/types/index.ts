@@ -8,6 +8,15 @@
 export type Direction = 'north' | 'south' | 'east' | 'west' | 'up' | 'down';
 
 /**
+ * Room feature - an examineable object in a room (not takeable)
+ */
+export interface RoomFeature {
+  id: string;
+  name: string;
+  description: string;
+}
+
+/**
  * Room interface - represents a location in the game
  */
 export interface Room {
@@ -18,6 +27,7 @@ export interface Room {
   items: string[];
   asciiArt?: string;
   lockedExits?: Direction[];
+  features?: Record<string, RoomFeature>;
 }
 
 /**
