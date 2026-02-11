@@ -46,6 +46,17 @@ describe('take command', () => {
       assert.strictEqual(state.hasItem('wireCutters'), true);
       assert.strictEqual(rooms.securityOffice.items.includes('wireCutters'), false);
     });
+
+    it('should take keycard from room and move to inventory', () => {
+      // Add keycard to server room for this test
+      rooms.serverRoom.items.push('keycard');
+      state.moveTo('serverRoom');
+      const result = take(state, 'keycard');
+      
+      assert.strictEqual(result, 'Taken: Security Keycard');
+      assert.strictEqual(state.hasItem('keycard'), true);
+      assert.strictEqual(rooms.serverRoom.items.includes('keycard'), false);
+    });
   });
 
   describe('take non-existent item', () => {

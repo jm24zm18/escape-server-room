@@ -14,7 +14,24 @@ Started: 2026-02-11T08:57:00-05:00
 - Commands are in `src/commands/` directory, each exports a function that takes GameStateManager
 - Command handlers are wired through `commandRouter.ts` which passes state to each handler
 - Room features use kebab-case IDs (e.g., "server-rack", "cable-mess") and are stored in room.features
+- Room items are stored in `room.items` array (mutable); modifying the rooms Record affects game state
+- Tests that modify room items must reset them in beforeEach to avoid test pollution
 
+---
+## 2026-02-11T11:00:00-05:00 - US-009: Inventory commands: take, drop, inventory
+- Created src/commands/take.ts with take(state, itemName) function
+- take() checks if item exists in room, is takeable, then moves from room to inventory
+- Shows "Taken: Name" on success, "don't see that here" for missing, "can't take that" for fixed items
+- Created src/commands/drop.ts with drop(state, itemName) function
+- drop() checks if player has item, removes from inventory, adds to current room
+- Created src/commands/inventory.ts with inventory(state) function
+- inventory() shows "You are not carrying anything." when empty
+- inventory() lists items with bullet points: "- Name: Description"
+- Updated commandRouter.ts to wire real handlers for take, drop, inventory commands
+- Wrote 20 comprehensive tests covering all acceptance criteria
+- All 274 tests pass
+- **Files changed:** src/commands/take.ts, src/commands/drop.ts, src/commands/inventory.ts, src/commands/take.test.ts, src/commands/drop.test.ts, src/commands/inventory.test.ts, src/game/commandRouter.ts
+- **Learnings:** Room items are mutable arrays in the rooms Record; tests must reset room.items in beforeEach to avoid state leaking between tests; take/drop commands modify room.items directly rather than through GameStateManager
 ---
 ## 2026-02-11T10:49:00-05:00 - US-008: Examine command for detailed object descriptions
 - Created src/commands/examine.ts with examine(state, target) function

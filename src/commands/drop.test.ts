@@ -77,6 +77,20 @@ describe('drop command', () => {
     });
   });
 
+  describe('drop keycard (acceptance criterion)', () => {
+    it('should drop keycard from inventory into room', () => {
+      // Add keycard to inventory directly (simulating having picked it up)
+      state.moveTo('serverRoom');
+      state.addItem('keycard');
+      
+      const result = drop(state, 'keycard');
+      
+      assert.strictEqual(result, 'Dropped: Security Keycard');
+      assert.strictEqual(state.hasItem('keycard'), false);
+      assert.strictEqual(rooms.serverRoom.items.includes('keycard'), true);
+    });
+  });
+
   describe('edge cases', () => {
     it('should return message for empty item name', () => {
       state.moveTo('serverRoom');
