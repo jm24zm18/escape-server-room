@@ -20,6 +20,32 @@ Started: 2026-02-11T08:57:00-05:00
 - ASCII art strings for key rooms and events are centralized in `src/data/asciiArt.ts`
 
 ---
+## 2026-02-12T00:55:00-05:00 - US-015: Full game test suite and documentation
+- Created comprehensive test suite in tests/ directory using Node.js built-in test runner
+- Implemented tests/parser.test.ts for input parsing edge cases and aliases
+- Implemented tests/commands.test.ts for core command behavior and routing
+- Implemented tests/puzzles.test.ts for puzzle solving logic and dependencies
+- Implemented tests/game.test.ts for win/lose conditions and turn tracking
+- Implemented tests/integration.test.ts for a full winning game playthrough
+- Created README.md with game title, description, installation via npx, and how-to-play guide
+- Added objective and development setup instructions to README.md
+- Verified all 321 tests pass and typecheck succeeds
+- **Files changed:** tests/parser.test.ts, tests/commands.test.ts, tests/puzzles.test.ts, tests/game.test.ts, tests/integration.test.ts, README.md, progress.txt
+- **Learnings:** Integration tests that simulate full playthroughs are invaluable for catching state-related bugs that unit tests might miss; README should prioritize quick-start (npx) while still providing deep dive (development) for contributors.
+---
+## 2026-02-12T00:55:00-05:00 - US-014: Game polish and intro/outro sequences
+- Added ASCII art title banner to game start and restart
+- Implemented backstory intro sequence with narrative flavor and objective
+- Enhanced win sequence with Mission Stats (turns taken, puzzles solved)
+- Implemented "restart" command with "r" alias that resets state and displays intro
+- Updated help command to include restart and quit commands
+- Enhanced end-of-game sequences (win/lose) with restart/quit options
+- Added stats tracking: turn count and puzzles solved count
+- Created comprehensive integration tests for polish features
+- All 321 tests pass
+- **Files changed:** src/game/GameEngine.ts, src/game/commandRouter.ts, src/game/parser.ts, src/types/index.ts, src/data/asciiArt.ts, src/game/US014_Polish.test.ts, progress.txt
+- **Learnings:** Providing stats at the end gives players a sense of achievement and replay value; a narrative intro sets the stakes and tone better than just a welcome message.
+---
 ## 2026-02-12T00:30:00-05:00 - US-012: ASCII art for key locations
 - Created src/data/asciiArt.ts with detailed ASCII art for Server Room, Exit, Game Over, and Victory
 - Integrated ASCII art into rooms data (Server Room and Exit)
