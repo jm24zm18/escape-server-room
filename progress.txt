@@ -17,7 +17,29 @@ Started: 2026-02-11T08:57:00-05:00
 - Action commands (go, take, drop, use) increment the turn counter; information commands (look, help, inventory, examine) do not
 - Security bot moves randomly between adjacent rooms and provides warnings when nearby
 - Win/lose states are handled by GameEngine which presents ASCII art and offer to restart
+- ASCII art strings for key rooms and events are centralized in `src/data/asciiArt.ts`
 
+---
+## 2026-02-12T00:30:00-05:00 - US-012: ASCII art for key locations
+- Created src/data/asciiArt.ts with detailed ASCII art for Server Room, Exit, Game Over, and Victory
+- Integrated ASCII art into rooms data (Server Room and Exit)
+- Updated GameEngine to use the centralized ASCII art for Game Over and Victory screens
+- Standardized art width to <= 70 characters for terminal display
+- Added comprehensive tests for ASCII art presence, width, and room assignment
+- Cleaned up redundant/placeholder ASCII art from rooms.ts and GameEngine.ts
+- All 310 tests pass
+- **Files changed:** src/data/asciiArt.ts, src/data/rooms.ts, src/game/GameEngine.ts, src/data/asciiArt.test.ts, src/data/rooms.test.ts, src/commands/look.test.ts, progress.txt
+- **Learnings:** Centralizing ASCII art simplifies data management and ensures consistency across screens; using box-drawing characters enhances the visual quality for terminal users
+---
+## 2026-02-12T00:40:00-05:00 - US-013: Help command with all available actions
+- Created src/commands/help.ts with help() function
+- help() provides a comprehensive list of all commands, their aliases, descriptions, and example usage
+- Documented commands: look, go, take, drop, use, inventory, examine, help, quit
+- Added command aliases: l for look, n/s/e/w for go, i for inventory, h/? for help
+- Wrote 3 new tests to verify help content, aliases, and examples
+- All 313 tests pass
+- **Files changed:** src/commands/help.ts, src/commands/help.test.ts, progress.txt
+- **Learnings:** Help text should be structured for quick scanning; providing examples alongside command descriptions significantly lowers the barrier for new players
 ---
 ## 2026-02-12T00:25:00-05:00 - US-011: Win and lose conditions
 - Updated GameState and GameStateManager to track turnCount and botLocation

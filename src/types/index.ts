@@ -71,7 +71,7 @@ export interface GameState {
 /**
  * Command types available to the player
  */
-export type CommandType = 'look' | 'go' | 'take' | 'drop' | 'use' | 'inventory' | 'help' | 'quit' | 'examine';
+export type CommandType = 'look' | 'go' | 'take' | 'drop' | 'use' | 'inventory' | 'help' | 'quit' | 'examine' | 'restart';
 
 /**
  * Command payload union - all possible command structures
@@ -85,4 +85,5 @@ export type CommandPayload =
   | { type: 'inventory' }
   | { type: 'help' }
   | { type: 'quit' }
-  | { type: 'examine'; targetId: string };
+  | { type: 'examine'; targetId: string }
+  | { type: 'restart' };

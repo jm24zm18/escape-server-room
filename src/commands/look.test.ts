@@ -97,12 +97,6 @@ describe('look command', () => {
       assert.ok(result.includes('SERVER RACK'));
     });
 
-    it('should include ASCII art for hallway', () => {
-      state.moveTo('hallway');
-      const result = look(state);
-      assert.ok(result.includes('DOOR'));
-    });
-
     it('should include ASCII art for exit', () => {
       state.moveTo('exit');
       const result = look(state);

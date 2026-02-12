@@ -26,13 +26,14 @@ const ALIASES: Record<string, { type: CommandType; args?: string }> = {
   'h': { type: 'help' },
   'q': { type: 'quit' },
   'x': { type: 'examine' },
+  'r': { type: 'restart' },
 };
 
 /**
  * Valid command types
  */
 const VALID_COMMANDS: Set<CommandType> = new Set([
-  'look', 'go', 'take', 'drop', 'use', 'inventory', 'help', 'quit', 'examine'
+  'look', 'go', 'take', 'drop', 'use', 'inventory', 'help', 'quit', 'examine', 'restart'
 ]);
 
 /**
@@ -152,6 +153,9 @@ function buildCommand(type: CommandType, args: string): ParseResult {
 
     case 'examine':
       return buildExamineCommand(args);
+
+    case 'restart':
+      return { success: true, command: { type: 'restart' } };
 
     default:
       return { success: false, error: `Unknown command type: ${type}` };

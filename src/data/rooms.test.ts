@@ -104,7 +104,6 @@ describe('Rooms Data', () => {
 
   it('should have ASCII art for key locations', () => {
     assert.ok(rooms.serverRoom.asciiArt, 'Server Room should have ASCII art');
-    assert.ok(rooms.hallway.asciiArt, 'Hallway should have ASCII art');
     assert.ok(rooms.exit.asciiArt, 'Exit should have ASCII art');
   });
 

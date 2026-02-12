@@ -7,6 +7,7 @@ import { GameStateManager } from './GameStateManager.js';
 import { parseInput } from './parser.js';
 import { routeCommand } from './commandRouter.js';
 import { getRoom, getAllRoomIds } from '../data/rooms.js';
+import { ASCII_ART } from '../data/asciiArt.js';
 
 /**
  * Welcome message displayed on game start
@@ -15,41 +16,16 @@ const WELCOME_MESSAGE = `
 ╔══════════════════════════════════════════════════════════════╗
 ║                    ESCAPE THE SERVER ROOM                     ║
 ╠══════════════════════════════════════════════════════════════╣
-║  You wake up in a dark server room. The door is locked and   ║
-║  the security system is armed. You need to find a way out    ║
-║  before the security bot patrol catches you!                  ║
-║                                                               ║
+║  You wake up in a dark, cold server room. The last thing    ║
+║  you remember was finishing a late-night deployment. Now,    ║
+║  the door is locked and the security system is armed.        ║
+║                                                              ║
+║  Your objective: Escape the building before the security     ║
+║  bot patrol catches you. You have roughly 30 turns before    ║
+║  active patrolling begins.                                   ║
+║                                                              ║
 ║  Type "help" for available commands. Good luck!               ║
 ╚══════════════════════════════════════════════════════════════╝
-`;
-
-/**
- * Victory ASCII Art
- */
-const VICTORY_ART = `
-      ___________
-     '._==_==_=_.'
-     .-\\:      /-.
-    | (|:.     |) |
-     '-|:.     |-'
-       \\::.    /
-        '::. .'
-          ) (
-        _.' '._
-       '-------'
-       VICTORY!
-`;
-
-/**
- * Game Over ASCII Art
- */
-const GAME_OVER_ART = `
-   _____          __  __ ______    ______      ________ _____  
-  / ____|   /\\   |  \\/  |  ____|  / __ \\ \\    / /  ____|  __ \\ 
- | |  __   /  \\  | \\  / | |__    | |  | \\ \\  / /| |__  | |__) |
- | | |_ | / /\\ \\ | |\\/| |  __|   | |  | |\\ \\/ / |  __| |  _  / 
- | |__| |/ ____ \\| |  | | |____  | |__| | \\  /  | |____| | \\ \\ 
-  \\_____/_/    \\_\\_|  |_|______|  \\____/   \\/   |______|_|  \\_\\
 `;
 
 /**
@@ -85,6 +61,7 @@ export class GameEngine {
     this.setupSignalHandlers();
 
     // Display welcome message
+    console.log(ASCII_ART.TITLE);
     console.log(WELCOME_MESSAGE);
 
     // Display initial room
@@ -202,6 +179,17 @@ export class GameEngine {
       return;
     }
 
+    // Check for restart command
+    if (parseResult.success && parseResult.command?.type === 'restart') {
+      this.stateManager.reset();
+      console.log('\n--- Restarting Game ---\n');
+      console.log(ASCII_ART.TITLE);
+      console.log(WELCOME_MESSAGE);
+      this.displayCurrentRoom();
+      this.promptForInput();
+      return;
+    }
+
     // Process turn logic (bot movement, etc.) if the command was successful
     // and was an action command (not help/quit/inventory/look/examine)
     const isAction = parseResult.success && 
@@ -285,17 +273,26 @@ export class GameEngine {
    */
   private handleEndGame(): void {
     if (this.stateManager.hasWon()) {
-      console.log(VICTORY_ART);
+      console.log(ASCII_ART.VICTORY);
       console.log('CONGRATULATIONS! You successfully escaped the server room!');
+      
+      // Display stats
+      const turns = this.stateManager.getTurnCount();
+      const puzzles = this.stateManager.getSolvedPuzzles().length;
+      console.log(`\n=== MISSION STATS ===`);
+      console.log(`Turns taken: ${turns}`);
+      console.log(`Puzzles solved: ${puzzles}`);
+      console.log(`=====================\n`);
     } else {
-      console.log(GAME_OVER_ART);
+      console.log(ASCII_ART.GAME_OVER);
       console.log('GAME OVER! You were caught by the security bot.');
     }
 
     this.rl?.question('\nWould you like to restart? (y/n) ', (answer) => {
       if (answer.toLowerCase().startsWith('y')) {
         this.stateManager.reset();
-        console.log('\nRestarting game...\n');
+        console.log('\n--- Restarting Game ---\n');
+        console.log(ASCII_ART.TITLE);
         console.log(WELCOME_MESSAGE);
         this.displayCurrentRoom();
         this.promptForInput();

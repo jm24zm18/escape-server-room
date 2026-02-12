@@ -3,48 +3,7 @@
  */
 
 import { Room, Direction } from '../types/index.js';
-
-/**
- * ASCII art for key locations
- */
-const serverRoomArt = `
-+-----------------------+
-|  ╔═════════════════╗  |
-|  ║   SERVER RACK   ║  |
-|  ║  ┌───┐ ┌───┐    ║  |
-|  ║  │░░░│ │░░░│    ║  |
-|  ║  │░░░│ │░░░│    ║  |
-|  ║  └───┘ └───┘    ║  |
-|  ╚═════════════════╝  |
-|    [==]     [==]      |
-|   PANEL    DOOR       |
-+-----------------------+
-`;
-
-const hallwayArt = `
-+-----------------------+
-|                       |
-|    ═══════════════    |
-|    H    H    H    H   |
-|    ═══════════════    |
-|                       |
-| [DOOR] [DOOR] [DOOR]  |
-|                       |
-+-----------------------+
-`;
-
-const exitArt = `
-+-----------------------+
-|     ╔═══════════╗     |
-|     ║           ║     |
-|     ║   EXIT    ║     |
-|     ║   ████    ║     |
-|     ║   ████    ║     |
-|     ╚═══════════╝     |
-|    [KEYCARD REQ]      |
-|    [ALARM CHECK]      |
-+-----------------------+
-`;
+import { ASCII_ART } from './asciiArt.js';
 
 /**
  * All rooms in the game
@@ -58,7 +17,7 @@ export const rooms: Record<string, Room> = {
       ['north', 'hallway']
     ]),
     items: ['screwdriver', 'panel'],
-    asciiArt: serverRoomArt,
+    asciiArt: ASCII_ART.SERVER_ROOM,
     lockedExits: ['north'],
     features: {
       'server-rack': {
@@ -90,7 +49,7 @@ export const rooms: Record<string, Room> = {
       ['north', 'exit']
     ]),
     items: [],
-    asciiArt: hallwayArt
+    asciiArt: undefined
   },
 
   breakRoom: {
@@ -147,7 +106,7 @@ export const rooms: Record<string, Room> = {
       ['south', 'hallway']
     ]),
     items: ['exitDoor'],
-    asciiArt: exitArt
+    asciiArt: ASCII_ART.EXIT
   }
 };
 

@@ -95,6 +95,7 @@ AVAILABLE COMMANDS:
   examine <object>  - Look closely at something
   inventory (i)     - Check what you're carrying
   help (h)          - Show this help message
+  restart (r)       - Restart the game
   quit (q)          - Exit the game
 
 TIPS:
@@ -119,6 +120,14 @@ Goal: Escape the server room!`;
   examine: (payload: CommandPayload, state: GameStateManager): string => {
     if (payload.type !== 'examine') return 'Invalid examine command.';
     return examineCommand(state, payload.targetId);
+  },
+
+  /**
+   * Restart command - handled by engine but needs entry here
+   */
+  restart: (payload: CommandPayload, _state: GameStateManager): string => {
+    if (payload.type !== 'restart') return 'Invalid restart command.';
+    return 'Restarting...';
   },
 };
 
