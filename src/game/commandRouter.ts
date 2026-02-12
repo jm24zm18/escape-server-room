@@ -12,6 +12,7 @@ import { examine as examineCommand } from '../commands/examine.js';
 import { take as takeCommand } from '../commands/take.js';
 import { drop as dropCommand } from '../commands/drop.js';
 import { inventory as inventoryCommand } from '../commands/inventory.js';
+import { use as useCommand } from '../commands/use.js';
 
 /**
  * Handler function type for processing commands
@@ -65,10 +66,9 @@ export const commandRouter: Record<string, CommandHandler> = {
   /**
    * Use command - use an item
    */
-  use: (payload: CommandPayload, _state: GameStateManager): string => {
+  use: (payload: CommandPayload, state: GameStateManager): string => {
     if (payload.type !== 'use') return 'Invalid use command.';
-    const target = payload.targetId ? ` on ${payload.targetId}` : '';
-    return `[Use handler not yet implemented: ${payload.itemId}${target}]`;
+    return useCommand(state, payload.itemId, payload.targetId);
   },
 
   /**

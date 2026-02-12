@@ -64,6 +64,8 @@ export interface GameState {
   puzzlesSolved: string[];
   gameOver: boolean;
   won: boolean;
+  turnCount: number;
+  botLocation?: string;
 }
 
 /**

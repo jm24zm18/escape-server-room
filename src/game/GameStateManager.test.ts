@@ -203,7 +203,8 @@ describe('GameStateManager', () => {
         inventory: ['keycard', 'wireCutters'],
         puzzlesSolved: ['getKeycard', 'disableAlarm'],
         gameOver: false,
-        won: false
+        won: false,
+        turnCount: 5
       };
       manager.setState(savedState);
       assert.strictEqual(manager.getCurrentRoom(), 'hallway');

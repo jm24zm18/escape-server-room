@@ -16,8 +16,37 @@ export class GameStateManager {
       inventory: [],
       puzzlesSolved: [],
       gameOver: false,
-      won: false
+      won: false,
+      turnCount: 0
     };
+  }
+
+  /**
+   * Get current turn count
+   */
+  getTurnCount(): number {
+    return this.state.turnCount;
+  }
+
+  /**
+   * Increment turn count
+   */
+  incrementTurn(): void {
+    this.state.turnCount++;
+  }
+
+  /**
+   * Get security bot location
+   */
+  getBotLocation(): string | undefined {
+    return this.state.botLocation;
+  }
+
+  /**
+   * Set security bot location
+   */
+  setBotLocation(roomId: string | undefined): void {
+    this.state.botLocation = roomId;
   }
 
   /**
@@ -137,7 +166,9 @@ export class GameStateManager {
       inventory: [],
       puzzlesSolved: [],
       gameOver: false,
-      won: false
+      won: false,
+      turnCount: 0,
+      botLocation: undefined
     };
   }
 }

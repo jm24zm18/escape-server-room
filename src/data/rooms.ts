@@ -86,7 +86,8 @@ export const rooms: Record<string, Room> = {
     exits: new Map<Direction, string>([
       ['south', 'serverRoom'],
       ['east', 'breakRoom'],
-      ['west', 'securityOffice']
+      ['west', 'securityOffice'],
+      ['north', 'exit']
     ]),
     items: [],
     asciiArt: hallwayArt

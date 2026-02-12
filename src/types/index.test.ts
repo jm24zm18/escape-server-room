@@ -147,6 +147,7 @@ describe('Core Game Types', () => {
         puzzlesSolved: [],
         gameOver: false,
         won: false,
+        turnCount: 0
       };
       assert.strictEqual(state.currentRoom, 'server-room');
       assert.strictEqual(state.gameOver, false);
@@ -159,6 +160,7 @@ describe('Core Game Types', () => {
         puzzlesSolved: ['unlock-door', 'disable-alarm'],
         gameOver: true,
         won: true,
+        turnCount: 42
       };
       assert.strictEqual(state.inventory.length, 2);
       assert.strictEqual(state.puzzlesSolved.length, 2);

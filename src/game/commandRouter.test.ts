@@ -128,6 +128,7 @@ describe('CommandRouter', () => {
     });
 
     it('routes use command with target', () => {
+      state.addItem('screwdriver');
       const parseResult: ParseResult = {
         success: true,
         command: { type: 'use', itemId: 'screwdriver', targetId: 'panel' },

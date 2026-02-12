@@ -6,7 +6,7 @@ import * as readline from 'readline';
 import { GameStateManager } from './GameStateManager.js';
 import { parseInput } from './parser.js';
 import { routeCommand } from './commandRouter.js';
-import { getRoom } from '../data/rooms.js';
+import { getRoom, getAllRoomIds } from '../data/rooms.js';
 
 /**
  * Welcome message displayed on game start
@@ -21,6 +21,35 @@ const WELCOME_MESSAGE = `
 ║                                                               ║
 ║  Type "help" for available commands. Good luck!               ║
 ╚══════════════════════════════════════════════════════════════╝
+`;
+
+/**
+ * Victory ASCII Art
+ */
+const VICTORY_ART = `
+      ___________
+     '._==_==_=_.'
+     .-\\:      /-.
+    | (|:.     |) |
+     '-|:.     |-'
+       \\::.    /
+        '::. .'
+          ) (
+        _.' '._
+       '-------'
+       VICTORY!
+`;
+
+/**
+ * Game Over ASCII Art
+ */
+const GAME_OVER_ART = `
+   _____          __  __ ______    ______      ________ _____  
+  / ____|   /\\   |  \\/  |  ____|  / __ \\ \\    / /  ____|  __ \\ 
+ | |  __   /  \\  | \\  / | |__    | |  | \\ \\  / /| |__  | |__) |
+ | | |_ | / /\\ \\ | |\\/| |  __|   | |  | |\\ \\/ / |  __| |  _  / 
+ | |__| |/ ____ \\| |  | | |____  | |__| | \\  /  | |____| | \\ \\ 
+  \\_____/_/    \\_\\_|  |_|______|  \\____/   \\/   |______|_|  \\_\\
 `;
 
 /**
@@ -143,6 +172,12 @@ export class GameEngine {
       return;
     }
 
+    // Check game over state before prompting
+    if (this.stateManager.isGameOver()) {
+      this.handleEndGame();
+      return;
+    }
+
     this.rl.question('> ', (input: string) => {
       this.handleInput(input);
     });
@@ -167,10 +202,108 @@ export class GameEngine {
       return;
     }
 
+    // Process turn logic (bot movement, etc.) if the command was successful
+    // and was an action command (not help/quit/inventory/look/examine)
+    const isAction = parseResult.success && 
+      ['go', 'take', 'drop', 'use'].includes(parseResult.command?.type || '');
+    
+    if (isAction) {
+      this.processTurn();
+    }
+
     // Continue the loop if still running
     if (this.running) {
       this.promptForInput();
     }
+  }
+
+  /**
+   * Process a game turn
+   */
+  private processTurn(): void {
+    if (this.stateManager.isGameOver()) return;
+
+    this.stateManager.incrementTurn();
+    const turns = this.stateManager.getTurnCount();
+
+    // Security bot logic
+    if (turns === 25) {
+      console.log('\n[WARNING] You hear a distant metallic clanking. The security bot has been activated!');
+    } else if (turns === 30) {
+      console.log('\n[WARNING] The clanking is getting louder. The security bot is now patrolling the building!');
+      // Spawn bot in a random room that is NOT the player's room
+      const rooms = getAllRoomIds();
+      const playerRoom = this.stateManager.getCurrentRoom();
+      const otherRooms = rooms.filter(r => r !== playerRoom);
+      const startRoom = otherRooms[Math.floor(Math.random() * otherRooms.length)];
+      this.stateManager.setBotLocation(startRoom);
+    } else if (turns > 30) {
+      this.moveBot();
+    }
+
+    // Check if bot caught player
+    const botLoc = this.stateManager.getBotLocation();
+    const playerLoc = this.stateManager.getCurrentRoom();
+    
+    if (botLoc && botLoc === playerLoc) {
+      console.log('\nSuddenly, a red laser dot appears on your chest. You turn around to see the security bot looming over you!');
+      console.log('Bot: "INTRUDER DETECTED. AUTHORIZATION FAILED. DETENTION PROTOCOL INITIATED."');
+      this.stateManager.setGameOver(false); // Game over, not won
+    }
+  }
+
+  /**
+   * Move the security bot to a random adjacent room
+   */
+  private moveBot(): void {
+    const botLoc = this.stateManager.getBotLocation();
+    if (!botLoc) return;
+
+    const currentRoom = getRoom(botLoc);
+    if (!currentRoom) return;
+
+    const exits = Array.from(currentRoom.exits.values());
+    if (exits.length === 0) return;
+
+    // Move to a random connected room
+    const nextRoom = exits[Math.floor(Math.random() * exits.length)];
+    this.stateManager.setBotLocation(nextRoom);
+
+    // Check if bot is nearby for warning
+    const playerLoc = this.stateManager.getCurrentRoom();
+    const playerRoom = getRoom(playerLoc);
+    
+    if (nextRoom === playerLoc) {
+      // Handled in processTurn
+    } else if (playerRoom && Array.from(playerRoom.exits.values()).includes(nextRoom)) {
+      console.log('\n[WARNING] You hear the whirring of servos and metallic footsteps in a nearby room...');
+    }
+  }
+
+  /**
+   * Handle end of game (win or lose)
+   */
+  private handleEndGame(): void {
+    if (this.stateManager.hasWon()) {
+      console.log(VICTORY_ART);
+      console.log('CONGRATULATIONS! You successfully escaped the server room!');
+    } else {
+      console.log(GAME_OVER_ART);
+      console.log('GAME OVER! You were caught by the security bot.');
+    }
+
+    this.rl?.question('\nWould you like to restart? (y/n) ', (answer) => {
+      if (answer.toLowerCase().startsWith('y')) {
+        this.stateManager.reset();
+        console.log('\nRestarting game...\n');
+        console.log(WELCOME_MESSAGE);
+        this.displayCurrentRoom();
+        this.promptForInput();
+      } else {
+        console.log(GOODBYE_MESSAGE);
+        this.stop();
+      }
+    });
   }
 
   /**
